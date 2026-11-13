@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherited employee form view to add extra wage fields -->
+    <record id="hr_employee_view_form_inherit_overtime" model="ir.ui.view">
+        <field name="name">hr.employee.view.form.inherit.ent.ohrms.overtime</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='wage']" position="after">
+                <label for="over_day"/>
+                <div class="o_row" name="day_wage">
+                    <field name="over_day" class="oe_inline o_hr_narrow_field" nolabel="1"/>
+                    <span>/day</span>
+                </div>
+                <label for="over_hour"/>
+                <div class="o_row" name="hour_wage">
+                    <field name="over_hour" class="oe_inline o_hr_narrow_field" nolabel="1"/>
+                    <span>/hour</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

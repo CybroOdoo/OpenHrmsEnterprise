@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Inherited hr payroll structure form view to add use_overtime -->
+    <record id="view_hr_payroll_structure_form_inherit_overtime" model="ir.ui.view">
+        <field name="name">hr.payroll.structure.view.form.inherit.overtime</field>
+        <field name="model">hr.payroll.structure</field>
+        <field name="inherit_id" ref="hr_payroll.view_hr_employee_grade_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='use_worked_day_lines']" position="after">
+                <field name="use_overtime"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--    Inherited hr payslip form view to add extra fields-->
+    <record id="view_hr_payslip_form" model="ir.ui.view">
+        <field name="name">hr.payslip.view.form.inherit.ent.ohrms.overtime</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='country_id']" position="after">
+                <field name="overtime_ids" invisible="1"/>
+                <field name="use_overtime" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='input_line_ids']" position="after">
+                <group string="Overtime Details" name="overtime_details" invisible="not use_overtime or not overtime_ids">
+                    <field name="overtime_ids" colspan="4" nolabel="1" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="duration_type"/>
+                            <field name="days_no_tmp" string="Duration"/>
+                            <field name="type"/>
+                            <field name="overtime_type_id"/>
+                            <field name="cash_hrs_amount" string="Hour Amount"/>
+                            <field name="cash_day_amount" string="Day Amount"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

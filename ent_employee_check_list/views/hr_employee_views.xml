@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!--Employee view form inheriting to add new functions-->
+    <record id="view_employee_form" model="ir.ui.view">
+        <field name="name">
+            hr.employee.form.view.inherit.ent.employee.checklist
+        </field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <field name="category_ids" position="after">
+                <div class="oe_inline">
+                    <field name="entry_progress" string="Entry Progress"
+                           widget="percentpie"/>
+                    <field name="exit_progress" string="Exit Progress"
+                           widget="percentpie"/>
+                </div>
+            </field>
+            <page name="hr_settings" position="after">
+                <page name="checklist" string="Checklist">
+                    <group>
+                        <group name="entry_checklist" string="Entry Checklist">
+                            <field name="entry_checklist_ids"
+                                   widget="many2many_checkboxes"/>
+                        </group>
+                        <group name="exit_checklist" string="Exit Checklist">
+                            <field name="exit_checklist_ids"
+                                   widget="many2many_checkboxes"/>
+                        </group>
+                    </group>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="view_employee_tree" model="ir.ui.view">
+        <field name="name">
+            hr.employee.view.tree.inherit.ent.employee.checklist
+        </field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <field name="parent_id" position="after">
+                <field name="entry_progress" widget="progressbar"/>
+            </field>
+        </field>
+    </record>
+</odoo>

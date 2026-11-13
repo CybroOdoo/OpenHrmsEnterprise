@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--    Employee checklist views-->
+    <record model='ir.ui.view' id='employee_check_list_view_tree'>
+        <field name="name">employee.checklist.view.tree</field>
+        <field name="model">employee.checklist</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="document_type"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_employee_document_view_form" model="ir.ui.view">
+        <field name="name">
+            hr.employee.document.view.form.inherit.ent.employee.check.list
+        </field>
+        <field name="model">hr.employee.document</field>
+        <field name="inherit_id"
+               ref="ent_employee_documents_expiry.hr_employee_document_view_form"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="checklist_document_id" options="{'no_create': True}"/>
+            </field>
+        </field>
+    </record>
+</odoo>

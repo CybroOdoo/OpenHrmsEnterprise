@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<!--    Mail Activity view form-->
+    <record model="ir.ui.view" id="mail_activity_view_form_popup">
+        <field name="name">mail.activity.form.view</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="mail.mail_activity_view_form_popup"/>
+        <field name="arch" type="xml">
+            <field name="note" position="replace">
+                <field name="off_board_type_check" invisible="1"/>
+                <notebook>
+                    <page string="Checklists" name="checklist">
+                        <group string="Checklists">
+                            <group name="entry_checklist">
+                                <field name="entry_checklist_plan_ids"
+                                       widget="many2many_checkboxes"/>
+                            </group>
+                            <group name="exit_checklist"
+                                   invisible="off_board_type_check != True">
+                                <field name="exit_checklist_plan_ids"
+                                       widget="many2many_checkboxes"/>
+                            </group>
+                        </group>
+                    </page>
+                    <page name="notes" string="Notes">
+                        <field name="note" placeholder="Log a note..."/>
+                    </page>
+                </notebook>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- hr.employee form view — migrated from the removed hr_contract_views.xml
+         All contract-related fields and the probationary tab now live on
+         hr.employee in Odoo 19. -->
+    <record id="hr_employee_view_form_gratuity" model="ir.ui.view">
+        <field name="name">
+            hr.employee.view.form.inherit.ent.hr.gratuity.settlement
+        </field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Approve button in the header: visible only when the employee
+                 is in probation and waiting for approval -->
+            <xpath expr="/form/header" position="inside">
+                <button name="action_approve"
+                        string="Approve"
+                        class="oe_highlight"
+                        type="object"
+                        invisible="contract_state != 'probation'"
+                        groups="hr.group_hr_manager"/>
+            </xpath>
+
+            <!-- Hidden utility fields needed for domain/invisible logic -->
+            <xpath expr="//field[@name='job_id']" position="before">
+                <field name="currency_id" invisible="1"/>
+            </xpath>
+
+            <!-- Contract Status field — placed in the Work Information tab
+                 near other employment-level fields -->
+            <xpath expr="//page[@name='work_information']" position="inside">
+                <group string="Contract Status" name="contract_status_group">
+                    <field name="contract_state"
+                           widget="statusbar"
+                           statusbar_visible="draft,probation,open,close"
+                           options="{'clickable': '1'}"/>
+                    <field name="trial_date_end"/>
+                    <field name="training_amount"
+                           invisible="contract_state != 'probation'"/>
+                    <field name="wage_type"/>
+                    <field name="wage"
+                           invisible="wage_type == 'hourly'"/>
+                    <div class="o_row" name="hourly_wage_row"
+                         invisible="wage_type != 'hourly'">
+                        <field name="hourly_wage" nolabel="1"/>
+                        <span>/ hour</span>
+                    </div>
+                </group>
+            </xpath>
+
+            <!-- Probationary Details tab — shown only when a trial end date
+                 is set (mirrors the old contract probationary page) -->
+            <xpath expr="//page[@name='work_information']" position="after">
+                <page string="Probationary Details"
+                      name="probation_details"
+                      invisible="trial_date_end == False">
+                    <group string="Probationary Details"
+                           name="training_info_group">
+                        <field name="training_info"
+                               placeholder="Probationary Details"/>
+                        <field name="probation_id"/>
+                        <field name="is_approve" invisible="1"/>
+                    </group>
+                    <group string="Half-Day Leaves" name="half_leave_group"
+                           invisible="contract_state != 'probation'">
+                        <field name="half_leave_ids" nolabel="1">
+                            <list>
+                                <field name="employee_id"/>
+                                <field name="holiday_status_id"/>
+                                <field name="date_from"/>
+                                <field name="date_to"/>
+                                <field name="state"/>
+                            </list>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- Approvals action — employees in probation whose trial date has passed,
+         previously this was an hr.contract list; now it is hr.employee -->
+    <record id="hr_employee_approvals_action" model="ir.actions.act_window">
+        <field name="name">Contracts for Approval</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[
+            ('contract_state', '=', 'probation'),
+            ('trial_date_end', '&lt;=', context_today().strftime('%Y-%m-%d'))
+        ]</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Approvals menu under Payroll -->
+    <menuitem
+            id="menu_hr_employee_approvals"
+            name="Approvals"
+            action="hr_employee_approvals_action"
+            groups="hr.group_hr_manager"
+            parent="hr_work_entry_enterprise.menu_hr_payroll_root"/>
+
+</odoo>

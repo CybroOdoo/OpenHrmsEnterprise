@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_overtime_user,access.hr.overtime.user,model_hr_overtime,base.group_user,1,1,1,1
+access_hr_overtime_officer,access.hr.overtime.officer,model_hr_overtime,hr.group_hr_user,1,1,1,1
+access_overtime_type_user,access.overtime.type.user,model_overtime_type,base.group_user,1,0,0,0
+access_overtime_type_officer,access.overtime.type.officer,model_overtime_type,hr.group_hr_user,1,1,1,1
+access_overtime_type_rule_user,access.overtime.type.rule.user,model_overtime_type_rule,base.group_user,1,0,0,0
+access_overtime_type_rule_officer,access.overtime.type.rule.officer,model_overtime_type_rule,hr.group_hr_user,1,1,1,1

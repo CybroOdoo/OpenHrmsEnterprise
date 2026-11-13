@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Multi-Company Record Rule -->
+        <record id="hr_overtime_rule_multicompany" model="ir.rule">
+            <field name="name">Overtime Multi-Company</field>
+            <field name="model_id" ref="model_hr_overtime"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <!-- Employee Record Rule: Can access own requests or requests they manage -->
+        <record id="hr_overtime_rule_employee" model="ir.rule">
+            <field name="name">Employee Overtime Request: Read/Create</field>
+            <field name="model_id" ref="model_hr_overtime"/>
+            <field name="domain_force">['|', '|', ('employee_id.user_id', '=', user.id), ('manager_id', '=', user.id), ('project_manager_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="0"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+
+        <!-- Employee Record Rule: Can only write or delete own draft requests -->
+        <record id="hr_overtime_rule_employee_write" model="ir.rule">
+            <field name="name">Employee Overtime Request: Write/Unlink</field>
+            <field name="model_id" ref="model_hr_overtime"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id), ('state', '=', 'draft')]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="perm_read" eval="0"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="0"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+
+        <!-- HR Officer / Manager Record Rule: Full access to all requests -->
+        <record id="hr_overtime_rule_officer" model="ir.rule">
+            <field name="name">Officer Overtime Request</field>
+            <field name="model_id" ref="model_hr_overtime"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+        </record>
+    </data>
+</odoo>
